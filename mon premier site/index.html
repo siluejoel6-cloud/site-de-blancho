@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boss Lady Glam — Cosmetics · Côte d'Ivoire</title>
+  <meta name="description" content="Boss Lady Glam — Gloss de luxe longue tenue. Formules soins pour des lèvres sublimées. Livraison Abidjan & Côte d'Ivoire.">
+  <link rel="stylesheet" href="style.css">
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     BANDEAU PROMO
+══════════════════════════════════════ -->
+<div class="promo">
+  ✦ Livraison offerte à Abidjan · Paiement sécurisé · -10% sur votre 1ère commande ✦
+</div>
+
+
+<!-- ══════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════ -->
+<nav>
+  <button class="nav-btn" onclick="document.querySelector('#boutique').scrollIntoView({behavior:'smooth'})" aria-label="Menu">
+    <svg width="20" height="14" viewBox="0 0 20 14" fill="none">
+      <rect width="20" height="1.5" rx="0.75" fill="#8A7A80"/>
+      <rect y="6.25" width="13" height="1.5" rx="0.75" fill="#8A7A80"/>
+      <rect y="12.5" width="20" height="1.5" rx="0.75" fill="#8A7A80"/>
+    </svg>
+  </button>
+
+  <div class="logo-nav">
+    Boss Lady Glam
+    <span>Cosmetics · Côte d'Ivoire</span>
+  </div>
+
+  <button class="nav-btn" aria-label="Panier" style="position:relative" onclick="openCart()">
+    <svg width="20" height="19" viewBox="0 0 20 19" fill="none">
+      <path d="M1 1h2.8L6 11h10l2.5-8H5.5" stroke="#8A7A80" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="8.5" cy="16.5" r="1.2" fill="#8A7A80"/>
+      <circle cx="14.5" cy="16.5" r="1.2" fill="#8A7A80"/>
+    </svg>
+    <span class="cart-dot" id="ccount">0</span>
+  </button>
+</nav>
+
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Collection Signature</div>
+    <h1>Le Gloss qui<br><em>sublime</em><br><strong>votre beauté</strong></h1>
+    <p class="hero-sub">
+      Formules longue tenue · Lèvres hydratées<br>
+      Couleurs intenses pour toutes les carnations
+    </p>
+    <div class="hero-btns">
+      <button class="btn-noir" onclick="document.querySelector('#boutique').scrollIntoView({behavior:'smooth'})">
+        Commander maintenant
+      </button>
+      <button class="btn-ghost" onclick="document.querySelector('#boutique').scrollIntoView({behavior:'smooth'})">
+        Voir la collection
+      </button>
+    </div>
+  </div>
+
+  <div class="hero-photos">
+    <div class="hero-photo">
+      <img src="image/WhatsApp Image 2026-06-08 at 18.38.48.jpeg" alt="Rouge Passion — Boss Lady Glam">
+      <div class="hero-photo-overlay"></div>
+    </div>
+    <div class="hero-photo">
+      <img src="image/WhatsApp Image 2026-06-08 at 18.38.49.jpeg" alt="Lady Pink — Boss Lady Glam">
+      <div class="hero-photo-overlay"></div>
+    </div>
+    <div class="hero-photo">
+      <img src="image/WhatsApp Image 2026-06-08 at 18.38.51.jpeg" alt="Boss Pink — Boss Lady Glam">
+      <div class="hero-photo-overlay"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     SECTION MANNEQUIN
+══════════════════════════════════════ -->
+<section class="model-section">
+  <img class="model-img" src="image/WhatsApp Image 2026-06-08 at 18.59.52.jpeg" alt="Mannequin Boss Lady Glam">
+  <div class="model-overlay"></div>
+  <div class="model-tag">
+    <div class="mtag-ey">✦ La Collection ✦</div>
+    <h2>Osez la couleur,<br>affirmez votre <em>glamour</em></h2>
+    <p>Un gloss. Un statement. Une Boss.</p>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     BOUTIQUE — PRODUITS
+══════════════════════════════════════ -->
+<section class="section" id="boutique">
+  <div class="stitle">
+    <div class="ey">✦ Nos Gloss ✦</div>
+    <h2>La Collection <em>Signature</em></h2>
+  </div>
+
+  <div class="pgrid">
+
+    <!-- Produit 1 -->
+    <div class="pcard" onclick="addToCart('Rouge Passion')">
+      <div class="pimg">
+        <img src="image/WhatsApp Image 2026-06-08 at 18.38.48.jpeg" alt="Rouge Passion">
+        <span class="badge badge-best">Bestseller</span>
+      </div>
+      <div class="pinfo">
+        <div class="pname">Rouge Passion</div>
+        <div class="pshade">
+          <span class="pcolor-dot" style="background:#C8203A;"></span>Rouge intense
+        </div>
+        <div class="pbot">
+          <span class="pprice">5 000 FCFA</span>
+          <button class="padd" onclick="event.stopPropagation(); addToCart('Rouge Passion')">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Produit 2 -->
+    <div class="pcard" onclick="addToCart('Lady Pink')">
+      <div class="pimg">
+        <img src="image/WhatsApp Image 2026-06-08 at 18.38.49.jpeg" alt="Lady Pink">
+        <span class="badge badge-new">Nouveau</span>
+      </div>
+      <div class="pinfo">
+        <div class="pname">Lady Pink</div>
+        <div class="pshade">
+          <span class="pcolor-dot" style="background:#F0AABB;"></span>Rose nacré
+        </div>
+        <div class="pbot">
+          <span class="pprice">5 000 FCFA</span>
+          <button class="padd" onclick="event.stopPropagation(); addToCart('Lady Pink')">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Produit 3 -->
+    <div class="pcard" onclick="addToCart('Glam Fuchsia')">
+      <div class="pimg">
+        <img src="image/WhatsApp Image 2026-06-08 at 18.38.50.jpeg" alt="Glam Fuchsia">
+      </div>
+      <div class="pinfo">
+        <div class="pname">Glam Fuchsia</div>
+        <div class="pshade">
+          <span class="pcolor-dot" style="background:#E83880;"></span>Fuchsia vif
+        </div>
+        <div class="pbot">
+          <span class="pprice">5 000 FCFA</span>
+          <button class="padd" onclick="event.stopPropagation(); addToCart('Glam Fuchsia')">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Produit 4 -->
+    <div class="pcard" onclick="addToCart('Boss Pink')">
+      <div class="pimg">
+        <img src="image/WhatsApp Image 2026-06-08 at 18.38.51.jpeg" alt="Boss Pink">
+        <span class="badge badge-best">Favori</span>
+      </div>
+      <div class="pinfo">
+        <div class="pname">Boss Pink</div>
+        <div class="pshade">
+          <span class="pcolor-dot" style="background:#F080A0;"></span>Rose glamour
+        </div>
+        <div class="pbot">
+          <span class="pprice">5 000 FCFA</span>
+          <button class="padd" onclick="event.stopPropagation(); addToCart('Boss Pink')">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /pgrid -->
+
+  <div style="text-align:center; margin-top:28px;">
+    <button class="btn-ghost" onclick="document.querySelector('#boutique').scrollIntoView({behavior:'smooth'})">
+      Voir toute la collection →
+    </button>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     GALERIE SHOOTS
+══════════════════════════════════════ -->
+<section class="gallery">
+  <div class="stitle">
+    <div class="ey">✦ Nos Shoots ✦</div>
+    <h2 style="color:white;">L'univers <em>Boss Lady</em></h2>
+  </div>
+
+  <div class="gstrip-wrapper">
+    <div class="gstrip" id="gstrip">
+      <div class="gitem"><img src="image/WhatsApp Image 2026-06-08 at 18.59.52.jpeg" alt="Boss Lady Glam shoot"></div>
+      <div class="gitem"><img src="image/ChatGPT Image 8 juin 2026, 20_04_03.png" alt="Boss Lady Glam shoot"></div>
+      <div class="gitem"><img src="image/ChatGPT Image 8 juin 2026, 20_42_30.png" alt="Boss Lady Glam shoot"></div>
+      <div class="gitem"><img src="image/ChatGPT Image 8 juin 2026, 21_10_25.png" alt="Boss Lady Glam shoot"></div>
+      <div class="gitem"><img src="image/ChatGPT Image 10 juin 2026, 11_29_48.png" alt="Boss Lady Glam shoot"></div>
+    </div>
+    <div class="gcarousel-dots" id="gcarousel-dots"></div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     VIDEO MARKETING
+══════════════════════════════════════ -->
+<section class="video-section" id="video">
+  <div class="stitle">
+    <div class="ey">✦ En Coulisses ✦</div>
+    <h2>Vivez l'expérience <em>Boss Lady</em></h2>
+  </div>
+
+  <div class="video-wrapper">
+    <video
+      id="marketing-video"
+      playsinline
+      loop
+      muted
+      poster="image/WhatsApp Image 2026-06-08 at 18.59.52.jpeg"
+    >
+      <!-- 👉 Mettez votre vidéo dans le dossier "musique/" avec ce nom exact -->
+      <source src="video/WhatsApp Video 2026-06-08 at 20.14.28.mp4" type="video/mp4">
+      Votre navigateur ne supporte pas la lecture vidéo.
+    </video>
+
+    <div class="video-overlay" id="video-overlay">
+      <button class="play-btn" id="play-btn" aria-label="Lancer la vidéo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <polygon points="8,4 24,14 8,24" fill="white"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="video-tag">
+      <span>Boss Lady Glam · Collection Signature</span>
+    </div>
+  </div>
+
+  <p class="video-caption">
+    Découvrez nos gloss en action — teintes intenses, éclat naturel, tenue longue durée.
+  </p>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     NOS PROMESSES
+══════════════════════════════════════ -->
+<section class="benefits">
+  <div class="stitle">
+    <div class="ey">✦ Nos Promesses ✦</div>
+    <h2>Pourquoi nous <em>choisir</em></h2>
+  </div>
+
+  <div class="blist">
+    <div class="bitem">
+      <div class="bico">💄</div>
+      <div class="btxt">
+        <h3>Longue Tenue</h3>
+        <p>Jusqu'à 8h sans retouche. Couleur intense qui reste toute la journée.</p>
+      </div>
+    </div>
+    <div class="bitem">
+      <div class="bico">🌸</div>
+      <div class="btxt">
+        <h3>Soin & Confort</h3>
+        <p>Enrichi en vitamine E et huile de jojoba. Lèvres hydratées et brillantes.</p>
+      </div>
+    </div>
+    <div class="bitem">
+      <div class="bico">✨</div>
+      <div class="btxt">
+        <h3>Pour Toutes les Carnations</h3>
+        <p>Des teintes qui subliment toutes les peaux, des plus claires aux plus foncées.</p>
+      </div>
+    </div>
+    <div class="bitem">
+      <div class="bico">🚚</div>
+      <div class="btxt">
+        <h3>Livraison Rapide</h3>
+        <p>24–48h à Abidjan. Livraison partout en Côte d'Ivoire.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     MOYENS DE PAIEMENT
+══════════════════════════════════════ -->
+<section class="payments" id="paiement">
+  <div class="stitle">
+    <div class="ey">✦ Paiement ✦</div>
+    <h2>Payez en <em>toute simplicité</em></h2>
+  </div>
+
+  <div class="pgrd pgrd--two">
+    <div class="pcard2 pcard2--big">
+      <div class="pico wave">W</div>
+      <div class="pname2">Wave CI</div>
+      <div class="pname2-sub">Paiement instantané</div>
+    </div>
+    <div class="pcard2 pcard2--big">
+      <div class="pico orange">OM</div>
+      <div class="pname2">Orange Money</div>
+      <div class="pname2-sub">Paiement instantané</div>
+    </div>
+  </div>
+
+  <div class="payment-how">
+    <div class="phow-step">
+      <div class="phow-num">1</div>
+      <div class="phow-txt">Passez votre commande sur le site</div>
+    </div>
+    <div class="phow-arrow">→</div>
+    <div class="phow-step">
+      <div class="phow-num">2</div>
+      <div class="phow-txt">Recevez le numéro de paiement par WhatsApp</div>
+    </div>
+    <div class="phow-arrow">→</div>
+    <div class="phow-step">
+      <div class="phow-num">3</div>
+      <div class="phow-txt">Payez via Wave ou Orange Money</div>
+    </div>
+    <div class="phow-arrow">→</div>
+    <div class="phow-step">
+      <div class="phow-num">4</div>
+      <div class="phow-txt">Votre commande est confirmée et expédiée 💄</div>
+    </div>
+  </div>
+
+  <div class="secure-badge">🔒 Paiement sécurisé · Confirmation par WhatsApp · Livraison rapide</div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     AVIS CLIENTS
+══════════════════════════════════════ -->
+<section class="testimonials">
+  <div class="stitle">
+    <div class="ey">✦ Avis Clients ✦</div>
+    <h2>Elles ont <em>adopté</em> Boss Lady</h2>
+  </div>
+
+  <div class="tcards">
+    <div class="tcard">
+      <div class="tstars">★★★★★</div>
+      <div class="ttext">"Rouge Passion est sublime sur ma peau ! La tenue est incroyable, je ne le quitte plus."</div>
+      <div class="tauthor">Charlène Guei · Cocody, Abidjan</div>
+    </div>
+    <div class="tcard">
+      <div class="tstars">★★★★★</div>
+      <div class="ttext">"J'ai payé via Wave CI en 2 minutes. Livraison le lendemain. Packaging digne d'une grande marque !"</div>
+      <div class="tauthor">Tapé Princesse · Rivera, Abidjan</div>
+    </div>
+    <div class="tcard">
+      <div class="tstars">★★★★★</div>
+      <div class="ttext">"Boss Pink est ma teinte de cœur. Mes lèvres restent hydratées et brillantes toute la journée."</div>
+      <div class="tauthor">Gnaba Desiré · Yopougon, Abidjan</div>
+    </div>
+    <div class="tcard">
+      <div class="tstars">★★★★★</div>
+      <div class="ttext">"J'adore Glam Fuchsia, la couleur est intense et tient vraiment longtemps. Je recommande à 100% !"</div>
+      <div class="tauthor">Zamble Lindsay · France</div>
+    </div>
+    <div class="tcard">
+      <div class="tstars">★★★★★</div>
+      <div class="ttext">"Emballage soigné, livraison rapide, gloss magnifique. Boss Lady Glam c'est du sérieux !"</div>
+      <div class="tauthor">Beraca Assamoie · Yopougon, Abidjan</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     NEWSLETTER
+══════════════════════════════════════ -->
+<section class="newsletter">
+  <div class="ey">✦ Restez Glamour ✦</div>
+  <h2>Rejoignez la famille<br><em>Boss Lady Glam</em></h2>
+  <p>
+    Nouvelles teintes, offres exclusives et conseils beauté<br>
+    directement dans votre boîte mail.
+  </p>
+  <div class="nform">
+    <input type="email" id="newsletter-email" placeholder="Votre adresse email...">
+    <button onclick="subscribeNewsletter()">S'inscrire maintenant →</button>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     LIVRAISON & INFORMATIONS
+══════════════════════════════════════ -->
+<section class="livraison-section" id="livraison">
+  <div class="stitle">
+    <div class="ey">✦ Livraison ✦</div>
+    <h2>Reçevez votre <em>commande</em></h2>
+  </div>
+
+  <div class="liv-grid">
+    <div class="liv-card">
+      <div class="liv-icon">🚚</div>
+      <h4>Livraison Abidjan</h4>
+      <p>Livraison à domicile partout à Abidjan sous <strong>24 à 48h</strong> après confirmation du paiement.</p>
+    </div>
+    <div class="liv-card">
+      <div class="liv-icon">📦</div>
+      <h4>Livraison Nationale</h4>
+      <p>Livraison dans toute la Côte d'Ivoire sous <strong>3 à 5 jours</strong> via nos partenaires transporteurs.</p>
+    </div>
+    <div class="liv-card">
+      <div class="liv-icon">💬</div>
+      <h4>Suivi par WhatsApp</h4>
+      <p>Vous recevez une confirmation et un suivi de votre commande directement sur <strong>WhatsApp</strong>.</p>
+    </div>
+    <div class="liv-card">
+      <div class="liv-icon">↩️</div>
+      <h4>Retours & Échanges</h4>
+      <p>Produit endommagé ou erreur ? Contactez-nous sous <strong>48h</strong> pour un échange ou remboursement.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer>
+  <div class="flogo">
+    Boss Lady Glam
+    <span>Cosmetics · Côte d'Ivoire</span>
+  </div>
+
+  <div class="fsocial">
+    <!-- ╔══════════════════════════════════════════╗
+         ║  👉 REMPLACEZ LES LIENS CI-DESSOUS       ║
+         ╚══════════════════════════════════════════╝ -->
+
+    <!-- INSTAGRAM : remplacez VOTRE_COMPTE_INSTAGRAM -->
+    <a class="fsoc" href="https://www.instagram.com/boss_lady_glam2026?igsh=MXIzOWRsc3gyOXgzeg%3D%3D&utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram">Ig</a>
+
+    <!-- TIKTOK : remplacez VOTRE_COMPTE_TIKTOK -->
+    <a class="fsoc" href="https://www.tiktok.com/@boss_lady_glam2026?_r=1&_t=ZS-975pxXjrtvZ">Tk</a>
+
+    <!-- FACEBOOK : remplacez VOTRE_PAGE_FACEBOOK -->
+    <a class="fsoc" href="https://www.facebook.com/share/1BLRMB3uRh/?mibextid=wwXIfr">Fb</a>
+
+    <!-- WHATSAPP : remplacez 225XXXXXXXXXX par votre numéro avec indicatif (225 = Côte d'Ivoire) -->
+    <a class="fsoc" href="wa.me/2250797158857" target="_blank" rel="noopener" aria-label="WhatsApp">Wa</a>
+  </div>
+
+  <div class="flinks">
+    <a href="#boutique">Boutique</a>
+    <a href="#paiement">Paiement</a>
+    <a href="#livraison">Livraison</a>
+    <a href="#livraison">Retours</a>
+    <a href="https://wa.me/2250797158857" target="_blank" rel="noopener">Contact</a>
+  </div>
+
+  <div class="fcopy">© 2026 Boss Lady Glam · Abidjan, Côte d'Ivoire · Tous droits réservés<br>
+  <span style="font-size:10px;opacity:0.5;">Paiement sécurisé via Wave CI & Orange Money · Livraison 24–48h Abidjan</span>
+  </div>
+</footer>
+
+
+<!-- ── NOTIFICATION PANIER ── -->
+<div id="notif">✓ Ajouté au panier !</div>
+
+<!-- ══════════════════════════════════════
+     FORMULAIRE NETLIFY CACHÉ (backup)
+     Netlify le détecte au déploiement et
+     envoie une copie par email automatiquement
+══════════════════════════════════════ -->
+<form name="commande-blg" netlify netlify-honeypot="bot-field" hidden>
+  <input name="bot-field">
+  <input name="order_id">
+  <input name="client_name">
+  <input name="client_email">
+  <input name="client_phone">
+  <input name="client_address">
+  <input name="payment_method">
+  <input name="produits">
+  <input name="total">
+  <input name="note">
+</form>
+
+<!-- ══════════════════════════════════════
+     MODAL PANIER
+══════════════════════════════════════ -->
+<div id="cart-modal" class="modal-backdrop" style="display:none;">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Mon Panier 🛍️</h3>
+      <button class="modal-close" onclick="closeCart()">✕</button>
+    </div>
+    <div id="cart-items-list"></div>
+    <div id="cart-empty" class="cart-empty">Votre panier est vide 💄</div>
+    <div id="cart-total-row" class="cart-total-row" style="display:none;">
+      <span>Total</span>
+      <span id="cart-total-price">0 FCFA</span>
+    </div>
+    <div id="cart-actions" style="display:none;">
+      <button class="btn-noir" style="width:100%;margin-top:14px;" onclick="openOrderForm()">Commander maintenant →</button>
+      <button class="btn-ghost" style="width:100%;margin-top:8px;" onclick="clearCart()">Vider le panier</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MODAL FORMULAIRE DE COMMANDE
+══════════════════════════════════════ -->
+<div id="order-modal" class="modal-backdrop" style="display:none;">
+  <div class="modal-box">
+
+    <!-- ── ÉTAPE 1 : Formulaire ── -->
+    <div id="order-step-form">
+      <div class="modal-header">
+        <h3>Finaliser la commande</h3>
+        <button class="modal-close" onclick="closeOrderForm()">✕</button>
+      </div>
+
+      <div class="oform">
+        <label>Nom complet *</label>
+        <input type="text" id="o-name" placeholder="Ex: Charlène Guei">
+
+        <label>Email *</label>
+        <input type="email" id="o-email" placeholder="Ex: charlene@gmail.com">
+
+        <label>Téléphone WhatsApp *</label>
+        <input type="tel" id="o-phone" placeholder="Ex: 0797158857">
+
+        <label>Quartier / Ville *</label>
+        <input type="text" id="o-address" placeholder="Ex: Cocody, Abidjan">
+
+        <label>Moyen de paiement *</label>
+        <select id="o-payment">
+          <option value="">-- Choisir --</option>
+          <option value="Wave CI">Wave CI</option>
+          <option value="Orange Money">Orange Money</option>
+        </select>
+
+        <label>Note (optionnel)</label>
+        <input type="text" id="o-note" placeholder="Ex: Appel avant livraison">
+      </div>
+
+      <div id="order-summary" class="order-summary"></div>
+
+      <button class="btn-noir" style="width:100%;margin-top:16px;" onclick="submitOrder()" id="order-submit-btn">
+        ✅ Confirmer ma commande
+      </button>
+      <button class="btn-ghost" style="width:100%;margin-top:8px;" onclick="closeOrderForm()">Retour au panier</button>
+    </div>
+
+    <!-- ── ÉTAPE 2 : Confirmation ── -->
+    <div id="order-step-confirm" style="display:none; text-align:center; padding: 20px 0;">
+      <div style="font-size:64px; margin-bottom:16px;">🎉</div>
+      <h3 style="font-family:var(--font-serif);font-size:26px;margin-bottom:12px;">
+        Merci pour votre commande !
+      </h3>
+      <p style="color:var(--gris);font-size:14px;line-height:1.7;margin-bottom:16px;">
+        Votre commande a bien été reçue.<br>
+        Cliquez ci-dessous pour envoyer<br>
+        votre commande sur WhatsApp 👇
+      </p>
+
+      <!-- Bouton WhatsApp — marche sur iPhone + Android + Desktop -->
+      <a id="wa-order-btn" href="#"
+         onclick="return handleWaClick(this)"
+         style="background:#25D366;color:white;text-decoration:none;
+                padding:16px 24px;border-radius:12px;font-size:15px;font-weight:600;
+                display:flex;align-items:center;justify-content:center;gap:10px;
+                margin-bottom:16px;width:100%;box-sizing:border-box;">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        📲 Envoyer ma commande sur WhatsApp
+      </a>
+
+      <div id="confirm-recap" class="order-summary" style="text-align:left;margin-bottom:16px;"></div>
+
+      <button id="download-receipt-btn" class="btn-noir" style="width:100%;margin-bottom:10px;">
+        📄 Télécharger mon reçu PDF
+      </button>
+      <button class="btn-ghost" style="width:100%;" onclick="closeOrderForm()">Fermer</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ADMIN LOGIN MODAL
+══════════════════════════════════════ -->
+<div id="admin-login" class="modal-backdrop" style="display:none;">
+  <div class="modal-box" style="max-width:360px;">
+    <div class="modal-header">
+      <h3>🔒 Espace Admin</h3>
+      <button class="modal-close" onclick="document.getElementById('admin-login').style.display='none'">✕</button>
+    </div>
+    <div class="oform">
+      <label>Mot de passe</label>
+      <input type="password" id="admin-pwd" placeholder="Mot de passe admin" onkeydown="if(event.key==='Enter') adminLogin()">
+    </div>
+    <div id="admin-lockout" style="display:none;color:#c0392b;font-size:12px;text-align:center;margin-top:8px;padding:8px;background:#fdf2f2;border-radius:6px;"></div>
+    <div id="admin-attempts" style="font-size:11px;color:#aaa;text-align:center;margin-top:6px;"></div>
+    <button class="btn-noir" style="width:100%;margin-top:14px;" onclick="adminLogin()">Se connecter</button>
+    <p style="font-size:11px;color:#aaa;text-align:center;margin-top:10px;">Accès réservé à l'administratrice</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     DASHBOARD ADMIN
+══════════════════════════════════════ -->
+<div id="admin-panel" class="modal-backdrop" style="display:none;">
+  <div class="modal-box admin-dash">
+    <div class="modal-header">
+      <h3>📊 Dashboard Admin — Boss Lady Glam</h3>
+      <button class="modal-close" onclick="closeAdmin()">✕</button>
+    </div>
+
+    <div class="admin-stats">
+      <div class="astat">
+        <div class="astat-num" id="stat-orders">0</div>
+        <div class="astat-lbl">Commandes</div>
+      </div>
+      <div class="astat">
+        <div class="astat-num" id="stat-revenue">0 FCFA</div>
+        <div class="astat-lbl">Chiffre d'affaires</div>
+      </div>
+      <div class="astat">
+        <div class="astat-num" id="stat-products">4</div>
+        <div class="astat-lbl">Produits actifs</div>
+      </div>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="atab active" onclick="showAdminTab('orders')">📦 Commandes</button>
+      <button class="atab" onclick="showAdminTab('products')">💄 Produits</button>
+    </div>
+
+    <div id="admin-orders" class="admin-tab-content">
+      <div id="orders-list"></div>
+      <div id="no-orders" style="text-align:center;padding:30px;color:#aaa;">Aucune commande pour l'instant.</div>
+      <button class="btn-ghost" style="margin-top:14px;width:100%;" onclick="exportOrders()">📥 Exporter les commandes (CSV)</button>
+    </div>
+
+    <div id="admin-products" class="admin-tab-content" style="display:none;">
+      <div class="product-manager" id="products-manager"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── BOUTON WHATSAPP FLOTTANT ── -->
+<a href="https://wa.me/2250797158857?text=Bonjour%20Boss%20Lady%20Glam%20!%20Je%20souhaite%20commander%20un%20gloss%20💄"
+   target="_blank" rel="noopener" id="wa-fab" aria-label="Nous contacter sur WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- ── SCRIPT ── -->
+<script src="script.js"></script>
+</body>
+</html>
